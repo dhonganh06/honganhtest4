@@ -14,6 +14,7 @@ let scheduleData = {};
 
 const monthYearEl = document.getElementById("monthYear");
 const calendarEl = document.getElementById("calendar");
+const dayNames = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
 
 // Lắng nghe dữ liệu thay đổi theo thời gian thực
 onValue(ref(db, "lich-truc"), (snapshot) => {
@@ -27,21 +28,18 @@ function renderCalendar() {
   monthYearEl.textContent = `Tháng ${month + 1} / ${year}`;
   calendarEl.innerHTML = "";
 
-  const firstDay = new Date(year, month, 1).getDay();
-  const startOffset = firstDay === 0 ? 6 : firstDay - 1; // Bắt đầu từ Thứ 2
   const daysInMonth = new Date(year, month + 1, 0).getDate();
   const today = new Date();
-
-  for (let i = 0; i < startOffset; i++) {
-    const emptyCell = document.createElement("div");
-    emptyCell.className = "day-cell empty";
-    calendarEl.appendChild(emptyCell);
-  }
+  today.setHours(0, 0, 0, 0);
 
   for (let day = 1; day <= daysInMonth; day++) {
     const cell = document.createElement("div");
     cell.className = "day-cell";
-    if (day === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
+
+    const cellDate = new Date(year, month, day);
+    if (cellDate < today) {
+      cell.classList.add("past");
+    } else if (cellDate.getTime() === today.getTime()) {
       cell.classList.add("today");
     }
 
@@ -49,7 +47,7 @@ function renderCalendar() {
 
     const dayNum = document.createElement("div");
     dayNum.className = "day-number";
-    dayNum.textContent = day;
+    dayNum.textContent = `${day} (${dayNames[cellDate.getDay()]})`;
 
     const textarea = document.createElement("textarea");
     textarea.dataset.date = dateKey;
