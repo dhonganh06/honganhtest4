@@ -27,20 +27,11 @@ body {
   background: #f9f9f9;
 }
 
-.weekdays, .calendar {
+.calendar {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(8, 1fr);
   border-top: 1px solid #ccc;
   border-left: 1px solid #ccc;
-}
-
-.weekdays div {
-  text-align: center;
-  font-weight: bold;
-  padding: 8px 0;
-  background: #f0f0f0;
-  border-right: 1px solid #ccc;
-  border-bottom: 1px solid #ccc;
 }
 
 .day-cell {
@@ -50,10 +41,17 @@ body {
   padding: 6px;
   display: flex;
   flex-direction: column;
+  background: #fff;
 }
 
-.day-cell.empty {
-  background: #fafafa;
+.day-cell.past {
+  background: #e9ecef;
+  color: #6c757d;
+}
+
+.day-cell.past .day-number,
+.day-cell.past textarea {
+  color: #6c757d;
 }
 
 .day-number {
